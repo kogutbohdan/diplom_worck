@@ -1,0 +1,26 @@
+.instruments{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height:100%;
+    width:100px;
+    background: #1054cb
+}
+
+.instrument{
+    margin-top: 30px;
+}
+
+.color-changer-button{
+    width:50px;
+    height:50px;
+    border:5px solid #063992;
+    outline: none;
+    border-radius: 10px;
+}
+
+.color-picker-conteiner{
+    position: relative;
+    top:10px;
+    left:100px;
+}
