@@ -3,14 +3,14 @@ import getCanvasData from './get-drawing-context'
 
 
 function createEraserOrPencil(instrument){
-    return (isDrawing,color,zoom,setImage)=>{
+    return ({isDrawing,color,zoom,setPrevious,setNext})=>{
         return {
             onMouseDown:e=>{
                 isDrawing.current=true
-                draw(isDrawing,instrument,color,zoom,setImage)(e)
+                draw(isDrawing,instrument,color,zoom,setPrevious,setNext)(e)
             },
             onMouseUp:()=>isDrawing.current=false,
-            onMouseMove:draw(isDrawing,instrument,color,zoom,setImage)
+            onMouseMove:draw(isDrawing,instrument,color,zoom,setPrevious,setNext)
         }
     }
 }
@@ -18,7 +18,7 @@ function createEraserOrPencil(instrument){
 
 const pencil=createEraserOrPencil(drawRect)
 const eraser=createEraserOrPencil(clearRect)
-const eyedropper=(isDrawing,color,zoom,setImage,image,setColor)=>{
+const eyedropper=({zoom,setColor})=>{
         return {
             onClick:e=>{
                 const [canvas,ctx,x,y]=getCanvasData(e,zoom)

@@ -1,30 +1,37 @@
 import Instruments from './Instruments'
 import Canvas from './Canvas'
-import handleZoom from '../scripts/handleZoom'
-import {useState,useEffect} from "react"
+import {handleZoom,stateControl} from '../scripts/keyboard-action'
+import {useState,useEffect,useRef} from "react"
 import { pencil } from '../scripts/instruments'
 import '../styles/PixelArtEditor.css'
 
 export default function PixelArtEditor() {
+  const canvasRef=useRef(null)
   const [zoom,setZoom]=useState(1)
   const [color,setColor]=useState(`rgba(0,0,0,1)`)
   const [instrument,setInstrument]=useState(()=>pencil)
-  const [image,setImage]=useState([])
+  const [previous,setPrevious]=useState([new ImageData(500,500)])
+  const [next,setNext]=useState([])
 
-  console.log(image)
+  console.log("prev:",previous)
+  console.log("next:",next)
 
   useEffect(()=>{
     const callback=handleZoom(setZoom)
+    const callback2=stateControl(canvasRef.current,setPrevious,setNext)
+    
     window.addEventListener("keydown",callback)
+    window.addEventListener("keydown",callback2)
     return ()=>{
         window.removeEventListener("keydown",callback)
+        window.removeEventListener("keydown",callback2)
     }
   },[])
 
   return (
     <div className='conteiner-pixel-art'>
       <Instruments color={color} setColor={setColor} setInstrument={setInstrument}/>
-      <Canvas zoom={zoom} color={color} instrument={instrument} image={image} setColor={setColor} setImage={setImage}/>
+      <Canvas ref={canvasRef} zoom={zoom} color={color} instrument={instrument} previous={previous} setColor={setColor} setNext={setNext} setPrevious={setPrevious}/>
     </div>
   )
 }

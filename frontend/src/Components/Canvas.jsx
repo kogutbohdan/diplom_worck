@@ -1,15 +1,16 @@
-import { useRef } from 'react'
+import { useRef,useEffect } from 'react'
+import {stateControl} from '../scripts/keyboard-action'
 
-export default function Canvas({zoom,color,instrument,setImage,image,setColor}) {
+export default function Canvas({ref,zoom,color,instrument,setPrevious,setNext,previous,setColor}) {
   const isDrawing=useRef(false)
   
   return (
     <div className="conteinerEditor">
-        <canvas width={500} height={500} style={
+        <canvas ref={ref} width={500} height={500} style={
             {
                 transform:`scale(${zoom})`
             }
-        } {...instrument(isDrawing,color,zoom,setImage,image,setColor)}></canvas>
+        } {...instrument({isDrawing,color,zoom,setPrevious,setNext,previous,setColor})}></canvas>
     </div>
   )
 }
