@@ -32,4 +32,4 @@ function clearRect(canvas,ctx,x,y,w,h,setPrevious,setNext){
     setPrevious(addInList(ctx,canvas,setNext))
 }
 
-export {drawRect,clearRect}
+export {drawRect,clearRect,addInList}

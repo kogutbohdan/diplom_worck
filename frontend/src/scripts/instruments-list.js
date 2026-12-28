@@ -1,5 +1,4 @@
-import { drawRect,clearRect } from "./draw"
-import { pencil,eraser,eyedropper } from "./instruments"
+import { pencil,eraser,eyedropper,pencilRect,pencilStrokeRect } from "./instruments"
 
 
 const instrumentsList=[
@@ -14,6 +13,14 @@ const instrumentsList=[
     {
         text:"Піпетка",
         click:setInstrument=>()=>setInstrument(()=>eyedropper)
+    },
+    {
+        text:"Зафарбований квадрат",
+        click:setInstrument=>()=>setInstrument(()=>pencilRect)
+    },
+    {
+        text:"не зафарбований квадрат",
+        click:setInstrument=>()=>setInstrument(()=>pencilStrokeRect)
     }
 ]
 
