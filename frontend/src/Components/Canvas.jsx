@@ -10,7 +10,7 @@ export default function Canvas({ref,zoom,color,instrument,setPrevious,setNext,pr
             {
                 transform:`scale(${zoom})`
             }
-        } {...instrument({isDrawing,color,zoom,setPrevious,setNext,previous,setColor})}></canvas>
+        } {...instrument({isDrawing,color,setPrevious,setNext,previous,setColor})}></canvas>
     </div>
   )
 }

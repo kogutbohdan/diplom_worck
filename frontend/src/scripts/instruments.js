@@ -6,10 +6,10 @@ const createEraserOrPencil=instrument=>({isDrawing,color,zoom,setPrevious,setNex
         return {
             onMouseDown:e=>{
                 isDrawing.current=true
-                draw(isDrawing,instrument,color,zoom,setPrevious,setNext)(e)
+                draw(isDrawing,instrument,color,setPrevious,setNext)(e)
             },
             onMouseUp:()=>isDrawing.current=false,
-            onMouseMove:draw(isDrawing,instrument,color,zoom,setPrevious,setNext)
+            onMouseMove:draw(isDrawing,instrument,color,setPrevious,setNext)
         }
 }
 
@@ -17,28 +17,28 @@ const createEraserOrPencil=instrument=>({isDrawing,color,zoom,setPrevious,setNex
 
 const pencil=createEraserOrPencil(drawRect)
 const eraser=createEraserOrPencil(clearRect)
-const eyedropper=({zoom,setColor})=>{
+const eyedropper=({setColor})=>{
         return {
             onClick:e=>{
-                const [canvas,ctx,x,y]=getCanvasData(e,zoom)
+                const [canvas,ctx,x,y]=getCanvasData(e)
                 const pixel=ctx.getImageData(x,y,1,1)
                 setColor(`rgba(${pixel.data[0]},${pixel.data[1]},${pixel.data[2]},${pixel.data[3]})`)
             }
         }
     }
 
-const createFigureDraw=figure=>({isDrawing,color,zoom,setPrevious,setNext})=>{
+const createFigureDraw=figure=>({isDrawing,color,setPrevious,setNext})=>{
     let start=[]
     return {
         onMouseDown:e=>{
-            const [canvas,ctx,x,y]=getCanvasData(e,zoom)
+            const [canvas,ctx,x,y]=getCanvasData(e)
             isDrawing.current=true
             start=[x,y]
 
         },
         onMouseUp:()=>isDrawing.current=false,
         onMouseMove:e=>{
-            const [canvas,ctx,x,y]=getCanvasData(e,zoom)
+            const [canvas,ctx,x,y]=getCanvasData(e)
             if(!isDrawing.current)
                 setPrevious(addInList(ctx,canvas,setNext))
             setPrevious(prev=>{

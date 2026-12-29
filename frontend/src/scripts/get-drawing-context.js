@@ -1,10 +1,10 @@
-export default function getCanvasData(e,zoom){
+export default function getCanvasData(e){
     const canvas=e.target
     const rect=canvas.getBoundingClientRect()
     const ctx=canvas.getContext("2d")
 
-    const x=(e.clientX-rect.left)*(canvas.width / rect.width)/zoom
-    const y=(e.clientY-rect.top)*(canvas.height / rect.height)/zoom
+    const x=(e.clientX-rect.left)*(canvas.width / rect.width)
+    const y=(e.clientY-rect.top)*(canvas.height / rect.height)
     const cellSize = 10
 
     const gridX = Math.floor(x/cellSize);

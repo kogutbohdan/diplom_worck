@@ -1,25 +1,31 @@
 import { pencil,eraser,eyedropper,pencilRect,pencilStrokeRect } from "./instruments"
+import {Pencil,Eraser,Pipette,Square} from "lucide-react"
 
 
 const instrumentsList=[
     {
-        text:"Олівець",
+        text:<Pencil/>,
+        instrument:pencil,
         click:setInstrument=>()=>setInstrument(()=>pencil)
     },
     {
-        text:"Стерачка",
+        text:<Eraser/>,
+        instrument:eraser,
         click:setInstrument=>()=>setInstrument(()=>eraser)
     },
     {
-        text:"Піпетка",
+        text:<Pipette/>,
+        instrument:eyedropper,
         click:setInstrument=>()=>setInstrument(()=>eyedropper)
     },
     {
-        text:"Зафарбований квадрат",
+        text:<Square fill="currentColor" />,
+        instrument:pencilRect,
         click:setInstrument=>()=>setInstrument(()=>pencilRect)
     },
     {
-        text:"не зафарбований квадрат",
+        text:<Square/>,
+        instrument:pencilStrokeRect,
         click:setInstrument=>()=>setInstrument(()=>pencilStrokeRect)
     }
 ]

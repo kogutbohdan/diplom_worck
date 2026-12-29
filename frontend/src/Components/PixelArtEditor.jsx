@@ -3,6 +3,7 @@ import Canvas from './Canvas'
 import {handleZoom,stateControl} from '../scripts/keyboard-action'
 import {useState,useEffect,useRef} from "react"
 import { pencil } from '../scripts/instruments'
+import { instrumentsList } from "../scripts/instruments-list"
 import '../styles/PixelArtEditor.css'
 
 export default function PixelArtEditor() {
@@ -30,7 +31,7 @@ export default function PixelArtEditor() {
 
   return (
     <div className='conteiner-pixel-art'>
-      <Instruments color={color} setColor={setColor} setInstrument={setInstrument}/>
+      <Instruments instrumentsList={instrumentsList} color={color} setColor={setColor} setInstrument={setInstrument} instrument={instrument}/>
       <Canvas ref={canvasRef} zoom={zoom} color={color} instrument={instrument} previous={previous} setColor={setColor} setNext={setNext} setPrevious={setPrevious}/>
     </div>
   )

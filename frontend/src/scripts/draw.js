@@ -1,10 +1,10 @@
 import getCanvasData from "./get-drawing-context"
 
-export default function draw(isDrawing,drawFunc,color,zoom,setPrevious,setNext){
+export default function draw(isDrawing,drawFunc,color,setPrevious,setNext){
     return (e)=>{
         if (!isDrawing.current) return;
 
-        const [canvas,ctx,x,y]=getCanvasData(e,zoom)
+        const [canvas,ctx,x,y]=getCanvasData(e)
         
         
         drawFunc(canvas,ctx,x,y,10,10,setPrevious,setNext,color)
