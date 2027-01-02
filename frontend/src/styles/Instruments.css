@@ -32,3 +32,14 @@
     top:10px;
     left:100px;
 }
+
+.tool-icon {
+    position: relative;
+    display: inline-flex;
+}
+
+.eraser-mark {
+    position: absolute;
+    right: -10px;
+    bottom: -4px;
+}

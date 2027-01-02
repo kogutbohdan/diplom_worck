@@ -6,7 +6,7 @@ export default function Canvas({ref,zoom,color,instrument,setPrevious,setNext,pr
   
   return (
     <div className="conteinerEditor">
-        <canvas ref={ref} width={500} height={500} style={
+        <canvas className="canvas" ref={ref} width={500} height={500} style={
             {
                 transform:`scale(${zoom})`
             }

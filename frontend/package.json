@@ -10,10 +10,16 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@voxel-tool/core": "^0.3.1",
+    "@voxel-tool/mesh": "^0.1.0",
+    "@voxel-tool/viewer": "^0.4.1",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-colorful": "^5.8.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

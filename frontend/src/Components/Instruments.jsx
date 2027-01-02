@@ -1,5 +1,6 @@
 import Button from "./Button"
-import {RgbaStringColorPicker} from "react-colorful"
+import {RgbaColorPicker} from "react-colorful"
+import { ColorFormat } from "../scripts/color-format"
 import "../styles/Instruments.css"
 import { useState } from "react"
 
@@ -11,12 +12,12 @@ export default function Instruments({instrumentsList,color,setColor,setInstrumen
           return <Button onClick={elem.click(setInstrument)} key={i} className={elem.instrument===instrument?"selected-instrument":""}>{elem.text}</Button>
         })}
         <Button onClick={e=>setIsOpen(!isOpen)} className="color-changer-button" style={{
-          background:color
+          background:color.getRgba()
         }}></Button>
         {isOpen && <div className="color-picker-conteiner">
-            <RgbaStringColorPicker
+            <RgbaColorPicker
                 color={color}
-                onChange={setColor}
+                onChange={ColorFormat.setColorFormat(setColor)}
             />
         </div>}
     </div>

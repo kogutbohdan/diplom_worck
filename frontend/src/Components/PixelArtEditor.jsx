@@ -5,11 +5,12 @@ import {useState,useEffect,useRef} from "react"
 import { pencil } from '../scripts/instruments'
 import { instrumentsList } from "../scripts/instruments-list"
 import '../styles/PixelArtEditor.css'
+import { ColorFormat } from '../scripts/color-format'
 
 export default function PixelArtEditor() {
   const canvasRef=useRef(null)
   const [zoom,setZoom]=useState(1)
-  const [color,setColor]=useState(`rgba(0,0,0,1)`)
+  const [color,setColor]=useState(new ColorFormat({r:0,g:0,b:0,a:1}))
   const [instrument,setInstrument]=useState(()=>pencil)
   const [previous,setPrevious]=useState([new ImageData(500,500)])
   const [next,setNext]=useState([])
